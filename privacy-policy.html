@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy: LearnFeed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet" />
   <meta name="description" content="LearnFeed Privacy Policy: how we handle your data. No tracking, no ads, no profiling. Your data is used solely for app functionality." />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -11,82 +14,77 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    body {
-      font-family: Georgia, 'Times New Roman', serif;
-      background: #f9f9fb;
-      color: #2e3336;
-      line-height: 1.75;
-      padding: 48px 24px 80px;
+    :root {
+      --bg: #f5f4f1; --brand: #a8502f; --accent: #8c3f23; --on-brand: #f5f4f1;
+      --text: #2e3336; --text-ter: #6b6862; --hair: #d8d0c4;
     }
 
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
+    body {
+      font-family: 'Newsreader', Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
     }
+
+    .container { max-width: 680px; margin: 0 auto; padding: 0 24px 80px; }
 
     header {
-      margin-bottom: 48px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid #eceef1;
+      background: var(--brand);
+      color: var(--on-brand);
+      margin: 0 calc(50% - 50vw) 44px;
+      padding: 28px calc(50vw - 50% + 0px) 72px;
+      position: relative;
     }
+    header::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 32px;
+      background: var(--bg); border-radius: 32px 32px 0 0;
+    }
+    header > * { max-width: 680px; margin-left: auto; margin-right: auto; padding: 0 24px; }
 
     .wordmark {
-      font-family: -apple-system, 'Helvetica Neue', sans-serif;
-      font-weight: 700;
-      font-size: 18px;
-      letter-spacing: -0.3px;
-      color: #526077;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Newsreader', serif;
+      font-weight: 600;
+      font-size: 22px;
+      color: var(--on-brand);
       text-decoration: none;
-      display: inline-block;
-      margin-bottom: 32px;
+      margin-bottom: 40px;
     }
+    .wordmark img { width: 32px; height: 32px; border-radius: 8px; box-shadow: 0 0 0 1.5px rgba(245, 244, 241, 0.55); }
 
-    h1 {
-      font-size: 36px;
-      font-weight: normal;
-      line-height: 1.2;
-      color: #2e3336;
-      margin-bottom: 8px;
-    }
+    h1 { font-size: clamp(36px, 6vw, 48px); font-weight: 600; line-height: 1.1; margin-bottom: 10px; }
 
-    .meta {
-      font-family: -apple-system, 'Helvetica Neue', sans-serif;
-      font-size: 13px;
-      color: #777b7f;
-      letter-spacing: 0.4px;
-    }
+    .meta { font-family: 'Manrope', sans-serif; font-size: 13px; letter-spacing: 0.3px; opacity: 0.85; }
 
     h2 {
-      font-family: -apple-system, 'Helvetica Neue', sans-serif;
-      font-size: 11px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 12px;
       font-weight: 600;
       letter-spacing: 0.9px;
       text-transform: uppercase;
-      color: #777b7f;
+      color: var(--accent);
       margin: 40px 0 12px;
     }
 
-    p {
-      font-size: 17px;
-      color: #2e3336;
-      margin-bottom: 16px;
-    }
+    p { font-size: 19px; margin-bottom: 16px; }
+    li { font-size: 19px; }
 
-    a {
-      color: #526077;
-    }
+    a { color: var(--accent); }
 
     .back-link {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-family: -apple-system, 'Helvetica Neue', sans-serif;
+      font-family: 'Manrope', sans-serif;
       font-size: 13px;
       font-weight: 600;
-      color: var(--accent);
+      color: var(--on-brand);
       text-decoration: none;
-      margin-bottom: 32px;
-      opacity: 0.8;
+      margin-bottom: 22px;
+      opacity: 0.85;
       transition: opacity 0.15s;
     }
     .back-link:hover { opacity: 1; }
@@ -94,17 +92,12 @@
     footer {
       margin-top: 64px;
       padding-top: 24px;
-      border-top: 1px solid #eceef1;
-      font-family: -apple-system, 'Helvetica Neue', sans-serif;
-      font-size: 12px;
-      color: #777b7f;
+      border-top: 1px solid var(--hair);
+      font-family: 'Manrope', sans-serif;
+      font-size: 13px;
+      color: var(--text-ter);
     }
-
-    footer a {
-      color: #526077;
-      text-decoration: none;
-      margin-right: 16px;
-    }
+    footer a { color: var(--accent); font-weight: 600; text-decoration: none; margin-right: 16px; }
   </style>
 </head>
 <body>
@@ -112,7 +105,7 @@
 
     <header>
       <a class="back-link" href="index.html">← Back</a>
-      <a class="wordmark" href="https://www.learnfeed.ch">LearnFeed</a>
+      <a class="wordmark" href="https://www.learnfeed.ch"><img src="logo-96.png" alt="" width="32" height="32" />LearnFeed</a>
       <h1>Privacy Policy</h1>
       <p class="meta">Last updated: August 2026</p>
     </header>

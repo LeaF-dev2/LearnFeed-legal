@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LearnFeed: Wissenshäppchen statt Doomscrolling</title>
+  <meta name="description" content="LearnFeed ist eine kostenlose iOS-App mit über 5000 ausgewählten Wissenshäppchen aus Geschichte, Wissenschaft, Philosophie und 10 weiteren Themen. Mit Quiz, PDF-Export und Leseziel. Keine Werbung, kein Algorithmus." />
+  <meta name="keywords" content="LearnFeed, knowledge app, learn something new, daily learning, bite-sized knowledge, history, science, philosophy, education app, iOS, replace doom scrolling, reading app, knowledge quiz, trivia app" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+  <link rel="canonical" href="https://www.learnfeed.ch/de/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.learnfeed.ch/de/" />
+  <meta property="og:title" content="LearnFeed: Wissenshäppchen statt Doomscrolling" />
+  <meta property="og:description" content="Über 5000 Wissenshäppchen aus Geschichte, Wissenschaft, Philosophie und mehr. Kostenlos im App Store." />
+  <meta property="og:image" content="https://www.learnfeed.ch/icon.png" />
+  <meta property="og:site_name" content="LearnFeed" />
+  <meta property="og:locale" content="de_CH" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="LearnFeed: Wissen für jeden Tag" />
+  <meta name="twitter:description" content="Über 5000 Wissenshäppchen. Kostenlos im App Store." />
+  <meta name="twitter:image" content="https://www.learnfeed.ch/icon.png" />
+
+  <!-- App Store Smart Banner -->
+  <meta name="apple-itunes-app" content="app-id=6759826284" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LearnFeed",
+    "operatingSystem": "iOS",
+    "applicationCategory": "EducationalApplication",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Über 5000 Wissenshäppchen statt Doomscrolling.",
+    "url": "https://www.learnfeed.ch",
+    "downloadUrl": "https://apps.apple.com/app/learnfeed/id6759826284",
+    "screenshot": "https://www.learnfeed.ch/screenshots/de-feed.webp"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #f5f4f1;
+      --brand:     #a8502f;
+      --brand-ink: #8c3f23;
+      --on-brand:  #f5f4f1;
+      --sand:      #eadfce;
+      --pill:      #eadfce;
+      --text:      #2e3336;
+      --text-sec:  #5b6063;
+      --text-ter:  #6b6862;
+      --hair:      #d8d0c4;
+      --night:     #23282b;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Manrope', sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Flowers from the app, recoloured with CSS */
+    .flower {
+      display: block;
+      background: currentColor;
+      -webkit-mask: url("../flower-branch.png") center / contain no-repeat;
+      mask: url("../flower-branch.png") center / contain no-repeat;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 56px;
+      background: var(--brand);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Newsreader', serif;
+      font-weight: 600;
+      font-size: 24px;
+      color: var(--on-brand);
+      text-decoration: none;
+    }
+    .wordmark img { width: 36px; height: 36px; border-radius: 9px; box-shadow: 0 0 0 1.5px rgba(245, 244, 241, 0.55); }
+
+    .nav-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--on-brand);
+      color: var(--brand-ink);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 20px;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+    .nav-badge svg { fill: currentColor; }
+    .nav-badge:hover { opacity: 0.85; }
+
+    /* ── HERO: terracotta poster, paper sheet below ── */
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      min-height: calc(100svh - 72px);
+      background: var(--brand);
+      color: var(--on-brand);
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 36px;
+      background: var(--bg);
+      border-radius: 36px 36px 0 0;
+      z-index: 2;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 72px 40px 120px 64px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--on-brand);
+      opacity: 0.85;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(42px, 5vw, 72px);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.5px;
+      margin-bottom: 28px;
+    }
+
+    .rotating-word {
+      font-style: italic;
+      font-weight: 400;
+      color: #f7d3bd;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      display: inline-block;
+    }
+    .rotating-word.fade-out { opacity: 0; transform: translateY(-6px); }
+    .rotating-word.fade-in  { opacity: 0; transform: translateY(6px); }
+    .rotating-word.visible  { opacity: 1; transform: translateY(0); }
+
+    .hero-sub {
+      font-family: 'Newsreader', serif;
+      font-size: 21px;
+      line-height: 1.5;
+      opacity: 0.92;
+      margin-bottom: 40px;
+      max-width: 440px;
+    }
+
+    .cta-group { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--brand);
+      color: var(--on-brand);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 15px 26px;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+    .btn-primary:hover { opacity: 0.88; }
+    .hero .btn-primary, .cta-banner .btn-primary { background: var(--on-brand); color: var(--brand-ink); }
+
+    .btn-secondary {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--on-brand);
+      opacity: 0.85;
+      text-decoration: none;
+    }
+    .btn-secondary:hover { opacity: 1; }
+
+    .hero-right { position: relative; z-index: 1; }
+    .hero-right .elephant {
+      position: absolute;
+      right: -6%;
+      bottom: 10px;
+      width: 118%;
+      max-width: 980px;
+      height: auto;
+      display: block;
+    }
+
+    /* ── FEATURES ── */
+    .features { max-width: 1200px; margin: 0 auto; padding: 72px 56px 88px; }
+    .features, .screenshots { box-sizing: border-box; }
+
+    .section-eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--brand-ink);
+      margin-bottom: 36px;
+    }
+
+    .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; }
+
+    .feature { padding-top: 22px; border-top: 1px solid var(--hair); }
+
+    .feature-icon {
+      width: 26px; height: 64px;
+      margin-bottom: 18px;
+      color: var(--brand);
+      background: currentColor;
+      -webkit-mask: url("../flower-single.png") left bottom / contain no-repeat;
+      mask: url("../flower-single.png") left bottom / contain no-repeat;
+    }
+
+    .feature h3 {
+      font-family: 'Newsreader', serif;
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .feature p { font-size: 15px; color: var(--text-sec); line-height: 1.65; }
+
+    /* ── CATEGORIES ── */
+    .categories-section { background: var(--sand); padding: 80px 56px; }
+    .categories-inner { max-width: 1088px; margin: 0 auto; }
+
+    .categories-inner h2, .screenshots h2, .cta-banner h2 {
+      font-family: 'Newsreader', serif;
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.3px;
+    }
+    .categories-inner h2 { font-size: clamp(32px, 3.6vw, 48px); color: var(--brand-ink); margin-bottom: 8px; }
+
+    .categories-inner .sub { font-size: 16px; color: var(--text-sec); margin-bottom: 36px; }
+
+    .cat-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .cat-item {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 20px;
+      background: var(--bg);
+      border-radius: 100px;
+    }
+    .cat-name { font-family: 'Newsreader', serif; font-size: 19px; font-weight: 600; color: var(--c, var(--text)); }
+
+    /* ── SCREENSHOTS ── */
+    .screenshots { padding: 88px 56px; max-width: 1200px; margin: 0 auto; text-align: center; }
+    .screenshots .section-eyebrow { margin-bottom: 14px; }
+    .screenshots h2 { font-size: clamp(32px, 3.6vw, 48px); color: var(--brand-ink); margin-bottom: 10px; }
+    .screenshots-sub { font-size: 16px; color: var(--text-sec); margin-bottom: 56px; }
+
+    .screenshots-row { display: flex; gap: 28px; justify-content: center; align-items: flex-end; flex-wrap: wrap; }
+
+    .screenshot-slot {
+      width: 230px;
+      flex-shrink: 0;
+      border-radius: 34px;
+      overflow: hidden;
+      background: var(--night);
+      padding: 7px;
+      box-shadow: 0 18px 40px rgba(76, 40, 22, 0.16), 0 3px 10px rgba(76, 40, 22, 0.08);
+    }
+    .screenshot-slot img { width: 100%; height: auto; display: block; border-radius: 28px; }
+    .screenshot-slot.center { width: 260px; }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      position: relative;
+      overflow: hidden;
+      text-align: left;
+      color: var(--on-brand);
+      background: var(--brand);
+      border-radius: 36px;
+      max-width: 1088px;
+      margin: 0 auto 88px;
+      padding: 64px 64px 68px;
+    }
+    .cta-banner h2 { font-size: clamp(34px, 4.4vw, 56px); margin-bottom: 14px; max-width: 620px; }
+    .cta-banner p { font-family: 'Newsreader', serif; font-size: 21px; opacity: 0.92; margin-bottom: 34px; max-width: 560px; }
+    .cta-flower { position: absolute; right: 64px; bottom: -6px; width: 120px; height: 270px; color: var(--on-brand); opacity: 0.9; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--hair);
+      max-width: 1088px;
+      margin: 0 auto;
+      padding: 28px 0 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-left { font-size: 13px; color: var(--text-ter); }
+    .footer-left a { color: var(--brand-ink); text-decoration: none; }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { font-size: 13px; font-weight: 600; color: var(--brand-ink); text-decoration: none; }
+    .footer-links a:hover { text-decoration: underline; }
+
+    a:focus-visible { outline: 2px solid var(--brand-ink); outline-offset: 3px; border-radius: 6px; }
+    .hero a:focus-visible, nav a:focus-visible, .cta-banner a:focus-visible { outline-color: var(--on-brand); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1100px) {
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 860px) {
+      nav { padding: 14px 22px; }
+      .wordmark { font-size: 21px; }
+      .wordmark img { width: 32px; height: 32px; }
+      .hero { grid-template-columns: 1fr; min-height: unset; }
+      .hero-left { padding: 44px 24px 8px; }
+      .hero-sub { font-size: 19px; margin-bottom: 30px; }
+      .hero-right { height: 360px; margin-top: 24px; }
+      .hero-right .elephant { width: 420px; max-width: none; right: -70px; bottom: 6px; }
+      .features { padding: 52px 24px 64px; }
+      .features-grid { grid-template-columns: 1fr; gap: 28px; }
+      .categories-section { padding: 60px 24px; }
+      .screenshots { padding: 64px 0; }
+      .screenshots .section-eyebrow, .screenshots h2, .screenshots-sub { padding: 0 24px; }
+      .screenshots-row { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding: 0 24px 24px; scroll-snap-type: x mandatory; }
+      .screenshot-slot, .screenshot-slot.center { width: 220px; scroll-snap-align: center; }
+      .cta-banner { margin: 0 16px 64px; padding: 44px 28px 230px; border-radius: 30px; }
+      .cta-flower { right: 50%; transform: translateX(50%); width: 96px; height: 210px; }
+      footer { margin: 0 24px; flex-direction: column; align-items: flex-start; }
+    }
+    @media (min-width: 861px) and (max-width: 1200px) {
+      footer { margin: 0 56px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .rotating-word { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="wordmark" href="https://apps.apple.com/app/learnfeed/id6759826284"><img src="../logo-96.png" alt="" width="36" height="36" />LearnFeed</a>
+    <a class="nav-badge" href="https://apps.apple.com/app/learnfeed/id6759826284">
+      <svg width="14" height="14" viewBox="0 0 24 24">
+        <path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.78 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/>
+      </svg>
+      App Store
+    </a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Wissens-App für iOS</div>
+      <h1>
+        Statt Doomscrolling<br>
+        lieber <span class="rotating-word visible" id="rotating-word">Geschichte.</span>
+      </h1>
+      <p class="hero-sub">LearnFeed liefert ausgewählte Wissenshäppchen, eine Idee nach der andern, zum Lesen gemacht. Kein Lärm, kein Algorithmus, nur Wissen.</p>
+      <div class="cta-group">
+        <a class="btn-primary" href="https://apps.apple.com/app/learnfeed/id6759826284">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.78 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/>
+          </svg>
+          Kostenlos laden
+        </a>
+        <a class="btn-secondary" href="#features">Entdecken ↓</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <img class="elephant" src="../elephant-terracotta.webp" width="1400" height="1181" alt="LearnFeed, die Wissens-App für Neugierige" />
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <p class="section-eyebrow">Warum LearnFeed</p>
+    <div class="features-grid">
+      <div class="feature">
+        <div class="feature-icon" aria-hidden="true"></div>
+        <h3>Ausgewählt statt berechnet</h3>
+        <p>Über 5000 ausgewählte Bites warten auf dich, angeregt durch Bücher und Forschung, denen du trauen kannst. Immer mit Quelle, nie verflacht.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon" aria-hidden="true"></div>
+        <h3>Zum Lesen gemacht</h3>
+        <p>Schöne Typografie, keine Ablenkung, kein endloses Scrollen. Lesen soll sich leicht und lohnend anfühlen.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon" aria-hidden="true"></div>
+        <h3>Eine tägliche Gewohnheit</h3>
+        <p>Setze dir ein Leseziel, halte deine Serie und speichere Lieblings-Bites. Deine Bibliothek lässt sich als gestaltetes PDF exportieren.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon" aria-hidden="true"></div>
+        <h3>Teste dein Wissen</h3>
+        <p>Nach 25 Bites öffnet sich das Quiz. Wähle Leicht für Grundwissen oder Schwer zum Weiterdenken. Die Fragen stammen aus dem, was du gelesen hast.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories-section">
+    <div class="categories-inner">
+      <h2>13 Themen. Über 5000 Bites.</h2>
+      <p class="sub">Wähle, was dich interessiert, und dein Feed passt sich an.</p>
+      <div class="cat-grid">
+        <div class="cat-item"><span class="cat-name" style="--c:#7f6118">Geschichte</span></div>
+        <div class="cat-item"><span class="cat-name" style="--c:#1f5f7a">Wissenschaft</span></div>
+        <div class="cat-item"><span class="cat-name" style="--c:#75507d">Philosophie</span></div>
+        <div class="cat-item"><span class="cat-name" style="--c:#2f6e6b">Psychologie</span></div>
+        <div class="cat-item"><span class="cat-name" style="--c:#3a6b57">Wirtschaft</span></div>
+        <div class="cat-item"><span class="cat-name" style="--c:#a8502f">Kunst</span></div>
+        <div class="cat-item"><span class="cat-name" style="--c:#5c4780">Literatur</span></div>
+        <div class="cat-item"><span class="cat-name" style="--c:#565e66">Architektur</span></div>
+        <div class="cat-item"><span class="cat-name" style="--c:#466b3c">Natur</span></div>
+        <div class="cat-item"><span class="cat-name" style="--c:#93465e">Musik</span></div>
+        <div class="cat-item"><span class="cat-name" style="--c:#41508f">Weltraum</span></div>
+        <div class="cat-item"><span class="cat-name" style="--c:#3d6585">Geografie</span></div>
+        <div class="cat-item"><span class="cat-name" style="--c:#8a5a14">Sport</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREENSHOTS -->
+  <section class="screenshots">
+    <p class="section-eyebrow">Die App</p>
+    <h2>So sieht sie aus</h2>
+    <p class="screenshots-sub">Zum Lesen gemacht. Für Neugierige gebaut.</p>
+    <div class="screenshots-row">
+      <div class="screenshot-slot">
+        <img src="../screenshots/de-library.webp" width="700" height="1521" alt="LearnFeed Bibliothek mit gespeicherten Wissenshäppchen" loading="lazy" />
+      </div>
+      <div class="screenshot-slot center">
+        <img src="../screenshots/de-feed.webp" width="700" height="1521" alt="LearnFeed Feed mit täglichen Wissenshäppchen" loading="lazy" />
+      </div>
+      <div class="screenshot-slot">
+        <img src="../screenshots/de-profile.webp" width="700" height="1521" alt="LearnFeed Profil mit Leseserie" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-banner">
+    <span class="flower cta-flower" aria-hidden="true"></span>
+    <h2>Starte heute deine Serie.</h2>
+    <p>Kostenlos. Keine Werbung. Kein Tracking. Nur Wissen.</p>
+    <a class="btn-primary" href="https://apps.apple.com/app/learnfeed/id6759826284">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.78 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/>
+      </svg>
+      Laden im App Store
+    </a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-left">© 2026 LearnFeed · <a href="mailto:support@learnfeed.ch">support@learnfeed.ch</a></span>
+    <div class="footer-links">
+      <a href="../" lang="en">English</a>
+      <a href="privacy-policy.html">Datenschutz</a>
+      <a href="terms-of-use.html">Nutzungsbedingungen</a>
+    </div>
+  </footer>
+
+  <!-- ROTATING WORD -->
+  <script>
+    const words = ["Geschichte.", "Neugier.", "Wissenschaft.", "Philosophie.", "etwas Echtes."];
+    const el = document.getElementById('rotating-word');
+    let index = 0;
+
+    function next() {
+      el.classList.remove('visible');
+      el.classList.add('fade-out');
+      setTimeout(() => {
+        index++;
+        el.textContent = words[index];
+        el.classList.remove('fade-out');
+        el.classList.add('fade-in');
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          el.classList.remove('fade-in');
+          el.classList.add('visible');
+        }));
+        if (index < words.length - 1) setTimeout(next, 1800);
+      }, 350);
+    }
+
+    setTimeout(next, 1800);
+  </script>
+
+</body>
+</html>

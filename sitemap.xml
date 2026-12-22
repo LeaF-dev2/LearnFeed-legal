@@ -12,4 +12,16 @@
     <loc>https://www.learnfeed.ch/terms-of-use.html</loc>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://www.learnfeed.ch/de/</loc>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.learnfeed.ch/de/privacy-policy.html</loc>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.learnfeed.ch/de/terms-of-use.html</loc>
+    <priority>0.3</priority>
+  </url>
 </urlset>
