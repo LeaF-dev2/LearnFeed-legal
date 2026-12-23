@@ -9,6 +9,9 @@
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="canonical" href="https://www.learnfeed.ch/" />
+  <link rel="alternate" hreflang="en" href="https://www.learnfeed.ch/" />
+  <link rel="alternate" hreflang="de" href="https://www.learnfeed.ch/de/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.learnfeed.ch/" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -124,6 +127,14 @@
     }
     .nav-badge svg { fill: currentColor; }
     .nav-badge:hover { opacity: 0.85; }
+
+    /* Language switch */
+    .lang-switch { display: inline-flex; padding: 3px; border-radius: 100px; background: rgba(35, 40, 43, 0.28); font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 600; line-height: 1; }
+    .lang-switch a { padding: 9px 12px; border-radius: 100px; color: var(--on-brand); text-decoration: none; }
+    .lang-switch a[aria-current] { background: var(--on-brand); color: var(--brand-ink); }
+    .lang-switch a:not([aria-current]):hover { background: rgba(245, 244, 241, 0.16); }
+    .lang-switch a:focus-visible { outline: 2px solid var(--on-brand); outline-offset: 2px; }
+    .nav-actions { display: flex; align-items: center; gap: 14px; }
 
     /* ── HERO: terracotta poster, paper sheet below ── */
     .hero {
@@ -373,6 +384,22 @@
       .cta-flower { right: 50%; transform: translateX(50%); width: 96px; height: 210px; }
       footer { margin: 0 24px; flex-direction: column; align-items: flex-start; }
     }
+    @media (max-width: 440px) {
+      nav { padding: 12px 16px; }
+      .wordmark { font-size: 19px; gap: 8px; }
+      .nav-actions { gap: 8px; }
+      .nav-badge { padding: 9px 12px; gap: 6px; white-space: nowrap; }
+      .lang-switch a { padding: 9px 10px; }
+    }
+    @media (max-width: 350px) {
+      .nav-badge svg { display: none; }
+      nav { padding: 12px; }
+      .wordmark { font-size: 17px; }
+      .wordmark img { width: 28px; height: 28px; }
+      h1 { font-size: 11vw; }
+      .footer-links { flex-wrap: wrap; row-gap: 8px; }
+      .nav-actions { gap: 6px; }
+    }
     @media (min-width: 861px) and (max-width: 1200px) {
       footer { margin: 0 56px; }
     }
@@ -387,12 +414,18 @@
   <!-- NAV -->
   <nav>
     <a class="wordmark" href="https://apps.apple.com/app/learnfeed/id6759826284"><img src="logo-96.png" alt="" width="36" height="36" />LearnFeed</a>
-    <a class="nav-badge" href="https://apps.apple.com/app/learnfeed/id6759826284">
-      <svg width="14" height="14" viewBox="0 0 24 24">
-        <path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.78 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/>
-      </svg>
-      App Store
-    </a>
+    <div class="nav-actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <a href="./" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a>
+        <a href="de/" lang="de" hreflang="de" aria-label="Deutsch">DE</a>
+      </div>
+      <a class="nav-badge" href="https://apps.apple.com/app/learnfeed/id6759826284">
+        <svg width="14" height="14" viewBox="0 0 24 24">
+          <path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.78 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/>
+        </svg>
+        App Store
+      </a>
+    </div>
   </nav>
 
   <!-- HERO -->

@@ -11,6 +11,9 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
   <link rel="canonical" href="https://www.learnfeed.ch/de/privacy-policy.html" />
+  <link rel="alternate" hreflang="en" href="https://www.learnfeed.ch/privacy-policy.html" />
+  <link rel="alternate" hreflang="de" href="https://www.learnfeed.ch/de/privacy-policy.html" />
+  <link rel="alternate" hreflang="x-default" href="https://www.learnfeed.ch/privacy-policy.html" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -89,6 +92,15 @@
     }
     .back-link:hover { opacity: 1; }
 
+    /* Language switch */
+    .lang-switch { display: inline-flex; padding: 3px; border-radius: 100px; background: rgba(35, 40, 43, 0.28); font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 600; line-height: 1; }
+    .lang-switch a { padding: 9px 12px; border-radius: 100px; color: var(--on-brand); text-decoration: none; }
+    .lang-switch a[aria-current] { background: var(--on-brand); color: var(--accent); }
+    .lang-switch a:not([aria-current]):hover { background: rgba(245, 244, 241, 0.16); }
+    .lang-switch a:focus-visible { outline: 2px solid var(--on-brand); outline-offset: 2px; }
+    .top-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+    .top-row .back-link { margin-bottom: 0; }
+
     footer {
       margin-top: 64px;
       padding-top: 24px;
@@ -98,14 +110,25 @@
       color: var(--text-ter);
     }
     footer a { color: var(--accent); font-weight: 600; text-decoration: none; margin-right: 16px; }
+
+    @media (max-width: 480px) {
+      header > * { padding: 0; }
+      h1 { font-size: min(36px, 8.2vw); }
+    }
   </style>
 </head>
 <body>
   <div class="container">
 
     <header>
-      <a class="back-link" href="index.html">← Zurück</a>
-      <a class="wordmark" href="https://www.learnfeed.ch"><img src="../logo-96.png" alt="" width="32" height="32" />LearnFeed</a>
+      <div class="top-row">
+        <a class="back-link" href="index.html">← Zurück</a>
+        <div class="lang-switch" role="group" aria-label="Sprache">
+          <a href="../privacy-policy.html" lang="en" hreflang="en" aria-label="English">EN</a>
+          <a href="privacy-policy.html" lang="de" hreflang="de" aria-label="Deutsch" aria-current="page">DE</a>
+        </div>
+      </div>
+      <a class="wordmark" href="https://www.learnfeed.ch/de/"><img src="../logo-96.png" alt="" width="32" height="32" />LearnFeed</a>
       <h1>Datenschutzerklärung</h1>
       <p class="meta">Zuletzt aktualisiert: August 2026</p>
     </header>
@@ -135,7 +158,7 @@
 
     <footer>
       <a href="https://www.learnfeed.ch/de/privacy-policy.html">Datenschutz</a>
-      <a href="https://www.learnfeed.ch/terms-of-use.html">Nutzungsbedingungen</a>
+      <a href="https://www.learnfeed.ch/de/terms-of-use.html">Nutzungsbedingungen</a>
       <span>© 2026 LearnFeed</span>
     </footer>
 
